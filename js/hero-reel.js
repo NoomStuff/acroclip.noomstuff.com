@@ -1,18 +1,38 @@
 const reelDuration = 6000;
 
+const shuffle = (items) => {
+  for (let index = items.length - 1; index > 0; index--) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [items[index], items[other]] = [items[other], items[index]];
+  }
+  return items;
+};
+
 document.addEventListener("DOMContentLoaded", () => {
-  const videos = [...document.querySelectorAll("#hero-reel video")];
+  const reel = document.getElementById("hero-reel");
   const timeline = document.getElementById("hero-timeline");
-  if (!videos.length || !timeline) return;
+  const glowImage = document.querySelector("#hero-glow .glow-image");
+  if (!reel || !timeline) return;
+
+  const videos = shuffle([...reel.querySelectorAll("video")]);
+  reel.prepend(...videos);
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const glows = [...document.querySelectorAll("#hero-glow img")];
+
+  const glows = videos.map((video) => {
+    const glow = document.createElement("img");
+    glow.src = video.poster;
+    glow.alt = "";
+    glowImage?.append(glow);
+    return glow;
+  });
 
   const segments = videos.map((video, index) => {
     const segment = document.createElement("button");
     segment.type = "button";
     segment.className = "segment";
     segment.setAttribute("aria-label", video.dataset.game);
+    if (video.dataset.color) segment.style.setProperty("--segment-color", video.dataset.color);
     segment.innerHTML = `<span class="segment-track"><span class="segment-fill"></span><i></i></span>`;
     segment.addEventListener("click", () => show(index));
     timeline.append(segment);
@@ -30,18 +50,21 @@ document.addEventListener("DOMContentLoaded", () => {
       const active = videoIndex === index;
       video.classList.toggle("active", active);
       if (active) {
+        video.preload = "auto";
         video.currentTime = 0;
         video.play().catch(() => {});
       }
     });
 
+    videos[(index + 1) % videos.length].preload = "auto";
+
     glows.forEach((glow, glowIndex) => glow.classList.toggle("active", glowIndex === index));
 
     segments.forEach((segment, segmentIndex) => {
-      segment.classList.toggle("active", segmentIndex === index);
-      segment.classList.toggle("played", segmentIndex < index);
-      segment.setAttribute("aria-pressed", String(segmentIndex === index));
-      segment.style.setProperty("--played", reducedMotion && segmentIndex === index ? "100%" : "0%");
+      const active = segmentIndex === index;
+      segment.classList.toggle("active", active);
+      segment.setAttribute("aria-pressed", String(active));
+      if (active) segment.style.setProperty("--played", reducedMotion ? "100%" : "0%");
     });
   };
 
