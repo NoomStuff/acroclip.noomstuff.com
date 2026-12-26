@@ -9,25 +9,12 @@
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/index.css">
 
+    <script src="https://unpkg.com/lenis@1.3.8/dist/lenis.min.js" defer></script>
+    <script src="js/scroll.js" defer></script>
     <script src="js/download.js" defer></script>
     <script src="js/hero-reel.js" defer></script>
     <script src="js/header.js" defer></script>
     <script src="/_vercel/insights/script.js" defer></script>
-
-    <script src="https://unpkg.com/lenis@1.3.8/dist/lenis.min.js"></script>
-    <script>
-        const lenis = new Lenis({
-            allowNestedScroll: true,
-            anchors: { offset: -72 },
-        });
-
-        function raf(time) {
-            lenis.raf(time);
-            requestAnimationFrame(raf);
-        }
-
-        requestAnimationFrame(raf);
-    </script>
 
     <title>AcroClip</title>
     <meta name="description" content="Clip it. Watch it. Share it. A free clipping tool with no ads, no account and no AI training on your clips.">
@@ -60,34 +47,34 @@
     <main>
         <section id="hero">
             <div id="hero-reel">
-                <video muted playsinline preload="none" disablePictureInPicture data-game="Teardown" data-color="hsl(42 53% 74%)" poster="media/clips/teardown.jpg">
+                <video muted playsinline preload="none" disablePictureInPicture data-game="Teardown" data-color="hsl(42 53% 74%)" data-poster="media/clips/teardown.jpg">
                     <source src="media/clips/teardown.mp4" type="video/mp4">
                 </video>
-                <video muted playsinline preload="none" disablePictureInPicture data-game="HASTE" poster="media/clips/haste.jpg">
+                <video muted playsinline preload="none" disablePictureInPicture data-game="HASTE" data-poster="media/clips/haste.jpg">
                     <source src="media/clips/haste.mp4" type="video/mp4">
                 </video>
-                <video muted playsinline preload="none" disablePictureInPicture data-game="Lethal Company" data-color="hsl(349 65% 74%)" poster="media/clips/lethal-company.jpg">
+                <video muted playsinline preload="none" disablePictureInPicture data-game="Lethal Company" data-color="hsl(349 65% 74%)" data-poster="media/clips/lethal-company.jpg">
                     <source src="media/clips/lethal-company.mp4" type="video/mp4">
                 </video>
-                <video muted playsinline preload="none" disablePictureInPicture data-game="Minecraft" data-color="hsl(104 51% 74%)" poster="media/clips/minecraft.jpg">
+                <video muted playsinline preload="none" disablePictureInPicture data-game="Minecraft" data-color="hsl(104 51% 74%)" data-poster="media/clips/minecraft.jpg">
                     <source src="media/clips/minecraft.mp4" type="video/mp4">
                 </video>
-                <video muted playsinline preload="none" disablePictureInPicture data-game="Hollow Knight: Silksong" poster="media/clips/silksong.jpg">
+                <video muted playsinline preload="none" disablePictureInPicture data-game="Hollow Knight: Silksong" data-poster="media/clips/silksong.jpg">
                     <source src="media/clips/silksong.mp4" type="video/mp4">
                 </video>
-                <video muted playsinline preload="none" disablePictureInPicture data-game="Roblox" data-color="hsl(227 72% 74%)" poster="media/clips/roblox.jpg">
+                <video muted playsinline preload="none" disablePictureInPicture data-game="Roblox" data-color="hsl(227 72% 74%)" data-poster="media/clips/roblox.jpg">
                     <source src="media/clips/roblox.mp4" type="video/mp4">
                 </video>
-                <video muted playsinline preload="none" disablePictureInPicture data-game="White Knuckle" data-color="hsl(27 58% 74%)" poster="media/clips/white-knuckle.jpg">
+                <video muted playsinline preload="none" disablePictureInPicture data-game="White Knuckle" data-color="hsl(27 58% 74%)" data-poster="media/clips/white-knuckle.jpg">
                     <source src="media/clips/white-knuckle.mp4" type="video/mp4">
                 </video>
-                <video muted playsinline preload="none" disablePictureInPicture data-game="Satisfactory" data-color="hsl(206 45% 74%)" poster="media/clips/satisfactory.jpg">
+                <video muted playsinline preload="none" disablePictureInPicture data-game="Satisfactory" data-color="hsl(206 45% 74%)" data-poster="media/clips/satisfactory.jpg">
                     <source src="media/clips/satisfactory.mp4" type="video/mp4">
                 </video>
-                <video muted playsinline preload="none" disablePictureInPicture data-game="Bopl Battle" data-color="hsl(86 72% 74%)" poster="media/clips/bopl-battle.jpg">
+                <video muted playsinline preload="none" disablePictureInPicture data-game="Bopl Battle" data-color="hsl(86 72% 74%)" data-poster="media/clips/bopl-battle.jpg">
                     <source src="media/clips/bopl-battle.mp4" type="video/mp4">
                 </video>
-                <video muted playsinline preload="none" disablePictureInPicture data-game="R.E.P.O." data-color="hsl(40 72% 74%)" poster="media/clips/repo.jpg">
+                <video muted playsinline preload="none" disablePictureInPicture data-game="R.E.P.O." data-color="hsl(40 72% 74%)" data-poster="media/clips/repo.jpg">
                     <source src="media/clips/repo.mp4" type="video/mp4">
                 </video>
             </div>
@@ -124,8 +111,8 @@
                     <p class="subtext">Clip with <kbd>Alt</kbd><kbd>C</kbd><span>or whatever you prefer</span></p>
                 </div>
                 <figure class="media">
-                    <div class="media-glow" aria-hidden="true"><img class="active" src="media/app-capture.png" alt=""></div>
-                    <div class="media-card"><img src="media/app-capture.png" alt="AcroClip capturing HASTE in Auto mode" draggable="false"></div>
+                    <div class="media-glow" aria-hidden="true"><img class="active" src="media/app-capture.webp" alt="" loading="lazy"></div>
+                    <div class="media-card"><img src="media/app-capture.webp" width="1440" height="900" loading="lazy" alt="AcroClip capturing HASTE in Auto mode" draggable="false"></div>
                 </figure>
             </article>
 
@@ -136,21 +123,21 @@
                     <p>They're plain MP4s in a folder you pick, so they keep working without AcroClip.</p>
                 </div>
                 <figure class="media">
-                    <div class="media-glow" aria-hidden="true"><img class="active" src="media/app-library.png" alt=""></div>
-                    <div class="media-card"><img src="media/app-library.png" alt="AcroClip library with clips from several games" draggable="false"></div>
+                    <div class="media-glow" aria-hidden="true"><img class="active" src="media/app-library.webp" alt="" loading="lazy"></div>
+                    <div class="media-card"><img src="media/app-library.webp" width="1440" height="900" loading="lazy" alt="AcroClip library with clips from several games" draggable="false"></div>
                 </figure>
             </article>
 
             <article class="step">
                 <div class="step-text">
                     <h2>Rewatch, Trim & Share</h2>
-                    <p>Quickly watch anything from your library with the built-in player.</p>
+                    <p>Quickly watch anything from your library with the <span class="nowrap">built-in</span> player.</p>
                     <p>Trim the clips to the parts you want, and then share them with others.</p>
                     <p>Shareables are smaller copies of your clips, encoded to a size you pick so they fit upload limits.</p>
                 </div>
                 <figure class="media">
-                    <div class="media-glow" aria-hidden="true"><img class="active" src="media/app-player.png" alt=""></div>
-                    <div class="media-card"><img src="media/app-player.png" alt="Trimming a Teardown clip in the AcroClip player" draggable="false"></div>
+                    <div class="media-glow" aria-hidden="true"><img class="active" src="media/app-player.webp" alt="" loading="lazy"></div>
+                    <div class="media-card"><img src="media/app-player.webp" width="1440" height="900" loading="lazy" alt="Trimming a Teardown clip in the AcroClip player" draggable="false"></div>
                 </figure>
             </article>
         </section>

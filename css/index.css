@@ -303,6 +303,16 @@
     background: #ece8f650;
 }
 
+.segment:focus-visible {
+    outline: none;
+}
+
+.segment:focus-visible .segment-track {
+    background: #ece8f650;
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
 .segment-fill {
     position: absolute;
     inset: 0 auto 0 0;
@@ -462,10 +472,6 @@
     margin-top: 6px;
     font-size: 0.92rem;
     color: var(--subtle);
-}
-
-.subtext span {
-    margin-left: 6px;
 }
 
 .step .media-glow {

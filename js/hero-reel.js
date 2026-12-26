@@ -21,11 +21,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const glows = videos.map((video) => {
     const glow = document.createElement("img");
-    glow.src = video.poster;
     glow.alt = "";
     glowImage?.append(glow);
     return glow;
   });
+
+  const loadPoster = (index) => {
+    const { poster } = videos[index].dataset;
+    if (videos[index].poster) return;
+    videos[index].poster = poster;
+    glows[index].src = poster;
+  };
 
   const segments = videos.map((video, index) => {
     const segment = document.createElement("button");
@@ -34,6 +40,8 @@ document.addEventListener("DOMContentLoaded", () => {
     segment.setAttribute("aria-label", video.dataset.game);
     if (video.dataset.color) segment.style.setProperty("--segment-color", video.dataset.color);
     segment.innerHTML = `<span class="segment-track"><span class="segment-fill"></span><i></i></span>`;
+    segment.addEventListener("pointerenter", () => loadPoster(index));
+    segment.addEventListener("focus", () => loadPoster(index));
     segment.addEventListener("click", () => show(index));
     timeline.append(segment);
     return segment;
@@ -41,10 +49,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let current = 0;
   let startedAt = 0;
+  let pausedAt = null;
 
   const show = (index) => {
     current = index;
     startedAt = performance.now();
+    const next = (index + 1) % videos.length;
+    loadPoster(index);
+    loadPoster(next);
 
     videos.forEach((video, videoIndex) => {
       const active = videoIndex === index;
@@ -56,7 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    videos[(index + 1) % videos.length].preload = "auto";
+    videos[next].preload = "auto";
 
     glows.forEach((glow, glowIndex) => glow.classList.toggle("active", glowIndex === index));
 
@@ -72,11 +84,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (reducedMotion) return;
 
+  new IntersectionObserver((entries) => {
+    const entry = entries.at(-1);
+    if (entry.isIntersecting && pausedAt !== null) {
+      startedAt += performance.now() - pausedAt;
+      pausedAt = null;
+      videos[current].play().catch(() => {});
+    } else if (!entry.isIntersecting && pausedAt === null) {
+      pausedAt = performance.now();
+      videos[current].pause();
+    }
+  }).observe(reel);
+
   const tick = (time) => {
+    requestAnimationFrame(tick);
+    if (pausedAt !== null) return;
     const progress = Math.min((time - startedAt) / reelDuration, 1);
     segments[current].style.setProperty("--played", `${progress * 100}%`);
     if (progress >= 1) show((current + 1) % videos.length);
-    requestAnimationFrame(tick);
   };
 
   requestAnimationFrame(tick);
